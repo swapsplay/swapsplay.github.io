@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crypto Blocks — Puzzle Game</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #13213c 0%, #070d1b 70%);
+      color: #eef4ff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      max-width: 640px;
+      width: 100%;
+      background: rgba(15, 26, 48, 0.92);
+      border: 1.5px solid rgba(76, 209, 255, 0.35);
+      border-radius: 24px;
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #1ad1ff, #7c4dff);
+      color: #050b18;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, #ffffff, #7ce8ff, #ffd55a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p {
+      color: #b7c8e6;
+      font-size: 16px;
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin: 26px 0 24px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 13px 24px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-primary {
+      background: linear-gradient(180deg, #29e07b, #14a858);
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: rgba(76, 209, 255, 0.14);
+      border: 1px solid rgba(76, 209, 255, 0.45);
+      color: #8ce9ff;
+    }
+    .disclaimer {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 13px;
+      color: #8296ba;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">Android Puzzle Game</span>
+    <h1>Crypto Blocks</h1>
+    <p>
+      Match glowing crypto-themed tiles, trigger explosive combos and supernovas,
+      unlock powerful boosters, and climb through 100 handcrafted Blocks across 10 unique Acts.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://sites.google.com/view/crypto-blocks-privacy-policy/home" target="_blank" rel="noopener">
+        Privacy Policy
+      </a>
+      <a class="btn btn-secondary" href="./app-ads.txt">
+        app-ads.txt
+      </a>
+    </div>
+    <p class="disclaimer">
+      <strong>Entertainment Disclaimer:</strong> Crypto Blocks is a casual puzzle game created purely for entertainment.
+      All in-game coins ("HASH") and tokens are virtual items with no real-world monetary value.
+      This game does not perform real cryptocurrency mining, trading, wallets, or cash-out features.
+    </p>
+  </main>
+</body>
+</html>
