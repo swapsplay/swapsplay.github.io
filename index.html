@@ -364,6 +364,18 @@
         0 6px 14px rgba(20, 190, 100, 0.3);
     }
 
+    .btn-play-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+    }
+
     .btn-play-text {
       display: flex;
       flex-direction: column;
@@ -668,12 +680,21 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M3.6 2.4c-.4.4-.6 1-.6 1.7v15.8c0 .7.2 1.3.6 1.7l.1.1 8.9-8.9v-.2L3.7 2.3l-.1.1z" fill="#ffffff" />
-            <path d="M15.6 15.6l-3-3v-.2l3-3 .1.1 3.5 2c1 .6 1 1.5 0 2.1l-3.5 2-.1 0z" fill="#ffe07c" />
-            <path d="M15.7 15.5L12.6 12.4 3.6 21.4c.3.4.9.4 1.6 0l10.5-5.9z" fill="#b8ffd8" />
-            <path d="M15.7 8.5L5.2 2.6c-.7-.4-1.3-.4-1.6 0l9 9 3.1-3.1z" fill="#d4f7ff" />
-          </svg>
+          <span class="btn-play-badge" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <defs>
+                <clipPath id="gpClip">
+                  <path d="M5.1 2.2L20.1 10.8C21.1 11.35 21.1 12.65 20.1 13.2L5.1 21.8C4.1 22.35 3.1 21.7 3.1 20.55V3.45C3.1 2.3 4.1 1.65 5.1 2.2Z" />
+                </clipPath>
+              </defs>
+              <g clip-path="url(#gpClip)">
+                <polygon points="2.2,1.15 17.2,7.2 12.6,12" fill="#34A853" />
+                <polygon points="2.2,22.85 12.6,12 17.2,16.8" fill="#EA4335" />
+                <polygon points="12.6,12 17.2,7.2 22.5,12 17.2,16.8" fill="#FBBC04" />
+                <polygon points="2.2,1.15 12.6,12 2.2,22.85" fill="#4285F4" />
+              </g>
+            </svg>
+          </span>
           <span class="btn-play-text">
             <span class="btn-play-small">Download Free on</span>
             <span class="btn-play-main">Google Play</span>
