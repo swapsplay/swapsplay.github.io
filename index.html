@@ -2,114 +2,825 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Crypto Blocks — Puzzle Game</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Swaps Play — Indie Mobile Games | Crypto Blocks &amp; Merge Crush 2048</title>
+  <meta name="description" content="Official game hub for Swaps Play. Download Crypto Blocks: Match Puzzle free on Google Play and preview Merge Crush 2048: Multiverse." />
+  <meta name="theme-color" content="#070d1c" />
+
+  <!-- Open Graph / Social Share Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://swapsplay.github.io/" />
+  <meta property="og:title" content="Swaps Play — Crypto Blocks: Match Puzzle (Free on Android)" />
+  <meta property="og:description" content="Shoot, match &amp; blast through 100 handcrafted Blocks across 10 Acts. Download Crypto Blocks free on Google Play!" />
+  <meta property="og:image" content="https://swapsplay.github.io/assets/crypto-blocks-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Swaps Play — Indie Mobile Games" />
+  <meta name="twitter:description" content="Play Crypto Blocks: Match Puzzle free on Google Play!" />
+  <meta name="twitter:image" content="https://swapsplay.github.io/assets/crypto-blocks-banner.jpg" />
+
+  <link rel="icon" type="image/png" href="./assets/swapsplay-logo.png" />
+  <link rel="apple-touch-icon" href="./assets/swapsplay-logo.png" />
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-deep: #060b18;
+      --card-bg: rgba(13, 22, 42, 0.88);
+      --card-border: rgba(94, 219, 255, 0.24);
+      --text-main: #f3f7ff;
+      --text-sub: #a8bddb;
+      --text-muted: #768db0;
+      --cyan: #48e5ff;
+      --gold: #ffd45c;
+      --emerald-top: #34f08a;
+      --emerald-mid: #14be64;
+      --emerald-lip: #0b6e39;
+      --violet: #9e7bff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at top, #13213c 0%, #070d1b 70%);
-      color: #eef4ff;
-      min-height: 100vh;
+      position: relative;
       display: flex;
-      align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 28px 16px 44px;
+      background:
+        radial-gradient(680px 420px at 15% -5%, rgba(46, 224, 210, 0.16), transparent 65%),
+        radial-gradient(620px 420px at 88% 8%, rgba(126, 98, 255, 0.18), transparent 65%),
+        radial-gradient(560px 460px at 50% 100%, rgba(255, 206, 84, 0.09), transparent 70%),
+        linear-gradient(180deg, #091329 0%, #060b18 55%, #050914 100%);
     }
-    .card {
-      max-width: 640px;
+
+    /* Subtle Holo-Bokeh dot lattice matching Crypto Blocks DNA */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.42;
+      background-image:
+        radial-gradient(circle at 22px 22px, rgba(92, 220, 255, 0.14) 0, rgba(92, 220, 255, 0.04) 10px, transparent 18px),
+        radial-gradient(circle at 68px 68px, rgba(164, 130, 255, 0.12) 0, rgba(164, 130, 255, 0.03) 10px, transparent 18px);
+      background-size: 90px 90px;
+    }
+
+    .hub {
+      position: relative;
+      z-index: 1;
       width: 100%;
-      background: rgba(15, 26, 48, 0.92);
-      border: 1.5px solid rgba(76, 209, 255, 0.35);
-      border-radius: 24px;
-      padding: 40px 32px;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* ── Studio Header ── */
+    .studio-header {
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      padding: 8px 6px 4px;
     }
-    .badge {
-      display: inline-block;
-      padding: 6px 14px;
+
+    .avatar-ring {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #48e5ff 0%, #ffd45c 52%, #9e7bff 100%);
+      box-shadow:
+        0 0 28px rgba(72, 229, 255, 0.34),
+        0 10px 26px rgba(0, 0, 0, 0.55);
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #091326;
+    }
+
+    .studio-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      background: linear-gradient(90deg, #1ad1ff, #7c4dff);
-      color: #050b18;
-      margin-bottom: 16px;
-    }
-    h1 {
-      font-size: 36px;
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.5px;
-      margin-bottom: 12px;
-      background: linear-gradient(90deg, #ffffff, #7ce8ff, #ffd55a);
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: #8eeeff;
+      background: rgba(72, 229, 255, 0.12);
+      border: 1px solid rgba(72, 229, 255, 0.32);
+      margin-bottom: 10px;
+    }
+
+    .studio-name {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      line-height: 1.15;
+      margin-bottom: 6px;
+      background: linear-gradient(90deg, #ffffff 0%, #8deeff 52%, #ffe07c 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    p {
-      color: #b7c8e6;
-      font-size: 16px;
-      line-height: 1.65;
-      margin-bottom: 18px;
+
+    .studio-tagline {
+      font-size: 14.5px;
+      color: var(--text-sub);
+      line-height: 1.5;
+      max-width: 370px;
+      margin: 0 auto;
     }
-    .actions {
+
+    /* ── Glass Holo Card Base ── */
+    .card {
+      position: relative;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(19, 34, 64, 0.94) 0%, rgba(10, 18, 36, 0.96) 100%);
+      border: 1.5px solid var(--card-border);
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.52),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .card-featured {
+      border-color: rgba(72, 229, 255, 0.44);
+      box-shadow:
+        0 22px 50px rgba(0, 0, 0, 0.58),
+        0 0 36px rgba(72, 229, 255, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    /* ── Featured Game Banner ── */
+    .banner-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1024 / 500;
+      background: #0a1428;
+      overflow: hidden;
+    }
+
+    .banner-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .banner-fade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 11, 24, 0.1) 0%, rgba(6, 11, 24, 0.05) 55%, rgba(13, 24, 46, 0.96) 100%);
+    }
+
+    .live-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #e9fff3;
+      background: rgba(7, 36, 22, 0.84);
+      border: 1px solid rgba(52, 240, 138, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34f08a;
+      box-shadow: 0 0 10px #34f08a;
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.28); opacity: 0.72; }
+    }
+
+    .rating-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #ffe382;
+      background: rgba(20, 18, 10, 0.82);
+      border: 1px solid rgba(255, 212, 92, 0.48);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .card-body {
+      padding: 16px 20px 20px;
+    }
+
+    .game-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .game-icon {
+      width: 66px;
+      height: 66px;
+      border-radius: 16px;
+      flex-shrink: 0;
+      object-fit: cover;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      background: #0b162c;
+    }
+
+    .game-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .game-title {
+      font-size: 20px;
+      font-weight: 850;
+      line-height: 1.2;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .game-subtitle {
+      font-size: 13px;
+      font-weight: 600;
+      color: #7ee3ff;
+    }
+
+    .game-desc {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+    }
+
+    .chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      justify-content: center;
-      margin: 26px 0 24px;
+      gap: 7px;
+      margin-bottom: 18px;
     }
-    .btn {
-      display: inline-block;
-      padding: 13px 24px;
-      border-radius: 14px;
+
+    .chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
       font-weight: 700;
-      font-size: 15px;
-      text-decoration: none;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      color: #d6e7ff;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.11);
     }
-    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
-    .btn-primary {
-      background: linear-gradient(180deg, #29e07b, #14a858);
+
+    /* ── Glossy 3D Primary Play Store CTA ── */
+    .btn-play {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 16px;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: 0.4px;
+      background: linear-gradient(180deg, var(--emerald-top) 0%, var(--emerald-mid) 58%, #0ea454 100%);
+      border: 1.5px solid rgba(190, 255, 220, 0.55);
+      box-shadow:
+        0 5px 0 var(--emerald-lip),
+        0 14px 28px rgba(20, 190, 100, 0.35),
+        inset 0 2px 1px rgba(255, 255, 255, 0.35);
+      overflow: hidden;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn-play::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.34) 50%, transparent 100%);
+      animation: sheenSweep 3.8s ease-in-out infinite;
+    }
+
+    @keyframes sheenSweep {
+      0%, 62% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    .btn-play:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-play:active {
+      transform: translateY(3px);
+      box-shadow:
+        0 2px 0 var(--emerald-lip),
+        0 6px 14px rgba(20, 190, 100, 0.3);
+    }
+
+    .btn-play-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.15;
+    }
+
+    .btn-play-small {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      opacity: 0.92;
+    }
+
+    .btn-play-main {
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+    }
+
+    .sub-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 12px;
+      border-radius: 13px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #c8defc;
+      text-decoration: none;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      font-family: inherit;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(72, 229, 255, 0.12);
+      border-color: rgba(72, 229, 255, 0.36);
       color: #ffffff;
     }
-    .btn-secondary {
-      background: rgba(76, 209, 255, 0.14);
-      border: 1px solid rgba(76, 209, 255, 0.45);
-      color: #8ce9ff;
+
+    .btn-ghost:active {
+      transform: scale(0.98);
     }
+
+    /* ── Upcoming Game Card (Merge Crush 2048) ── */
+    .card-upcoming {
+      padding: 18px 20px;
+      border-color: rgba(158, 123, 255, 0.34);
+      background: linear-gradient(180deg, rgba(24, 22, 54, 0.92) 0%, rgba(12, 16, 36, 0.96) 100%);
+    }
+
+    .coming-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.85px;
+      text-transform: uppercase;
+      color: #ffe285;
+      background: rgba(255, 200, 72, 0.13);
+      border: 1px solid rgba(255, 200, 72, 0.38);
+      margin-bottom: 12px;
+    }
+
+    .btn-beta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 800;
+      color: #efe9ff;
+      background: linear-gradient(135deg, rgba(124, 92, 255, 0.34), rgba(56, 189, 248, 0.24));
+      border: 1px solid rgba(162, 134, 255, 0.5);
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-beta:hover { filter: brightness(1.12); }
+    .btn-beta:active { transform: scale(0.985); }
+
+    /* ── Social Links Section ── */
+    .section-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: center;
+      margin: 4px 0 -6px;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .social-card {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 14px 14px;
+      border-radius: 18px;
+      text-decoration: none;
+      color: #ffffff;
+      background: var(--card-bg);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.36);
+      transition: transform 0.14s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .social-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .social-card.yt:hover {
+      border-color: rgba(255, 68, 68, 0.55);
+      background: rgba(48, 16, 26, 0.9);
+    }
+
+    .social-card.ig:hover {
+      border-color: rgba(244, 114, 182, 0.55);
+      background: rgba(44, 18, 42, 0.9);
+    }
+
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .social-icon.yt {
+      background: linear-gradient(135deg, #ff2e2e, #c8102e);
+      box-shadow: 0 6px 14px rgba(255, 46, 46, 0.32);
+    }
+
+    .social-icon.ig {
+      background: linear-gradient(135deg, #f58529 0%, #dd2a7b 52%, #8134af 100%);
+      box-shadow: 0 6px 14px rgba(221, 42, 123, 0.32);
+    }
+
+    .social-text {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .social-platform {
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .social-handle {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ── Footer & Legal ── */
+    .footer {
+      margin-top: 6px;
+      padding: 18px 16px 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .footer-links a {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #8eb4dc;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
     .disclaimer {
-      margin-top: 20px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      font-size: 13px;
-      color: #8296ba;
+      font-size: 11.5px;
       line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .copyright {
+      font-size: 11.5px;
+      color: #5a6f92;
+      font-weight: 600;
+    }
+
+    /* ── Copy Toast ── */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%) translateY(20px);
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: rgba(14, 34, 62, 0.96);
+      border: 1px solid rgba(72, 229, 255, 0.5);
+      color: #e9f9ff;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 390px) {
+      .studio-name { font-size: 26px; }
+      .game-title { font-size: 18px; }
+      .social-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <span class="badge">Android Puzzle Game</span>
-    <h1>Crypto Blocks</h1>
-    <p>
-      Match glowing crypto-themed tiles, trigger explosive combos and supernovas,
-      unlock powerful boosters, and climb through 100 handcrafted Blocks across 10 unique Acts.
-    </p>
-    <div class="actions">
-      <a class="btn btn-primary" href="https://sites.google.com/view/crypto-blocks-privacy-policy/home" target="_blank" rel="noopener">
-        Privacy Policy
+  <main class="hub">
+    <!-- Studio Hero -->
+    <header class="studio-header">
+      <div class="avatar-ring">
+        <img src="./assets/swapsplay-logo.png" alt="Swaps Play Studio Logo" width="96" height="96" />
+      </div>
+      <div class="studio-badge">Indie Mobile Game Studio</div>
+      <h1 class="studio-name">Swaps Play</h1>
+      <p class="studio-tagline">Crafting crisp, rewarding puzzle games for Android.</p>
+    </header>
+
+    <!-- Featured Live Game: Crypto Blocks -->
+    <section class="card card-featured" aria-label="Crypto Blocks: Match Puzzle">
+      <div class="banner-wrap">
+        <img src="./assets/crypto-blocks-banner.jpg" alt="Crypto Blocks: Match Puzzle Gameplay Banner" width="1024" height="500" />
+        <div class="banner-fade"></div>
+        <span class="live-pill"><span class="live-dot"></span>Live on Google Play</span>
+        <span class="rating-pill">&#9733; 5.0</span>
+      </div>
+
+      <div class="card-body">
+        <div class="game-head">
+          <img class="game-icon" src="./assets/crypto-blocks-icon.png" alt="Crypto Blocks App Icon" width="66" height="66" />
+          <div class="game-meta">
+            <h2 class="game-title">Crypto Blocks: Match Puzzle</h2>
+            <div class="game-subtitle">Free &bull; Android Puzzle Game</div>
+          </div>
+        </div>
+
+        <p class="game-desc">
+          Shoot, match glowing crypto-themed blocks, trigger explosive supernovas, and conquer 100 handcrafted Blocks across 10 unique Acts.
+        </p>
+
+        <div class="chips">
+          <span class="chip">100 Handcrafted Blocks</span>
+          <span class="chip">Offline Play</span>
+          <span class="chip">Daily Vaults</span>
+          <span class="chip">Cloud Save</span>
+        </div>
+
+        <a
+          class="btn-play"
+          href="https://play.google.com/store/apps/details?id=com.cryptoblocks.game"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3.6 2.4c-.4.4-.6 1-.6 1.7v15.8c0 .7.2 1.3.6 1.7l.1.1 8.9-8.9v-.2L3.7 2.3l-.1.1z" fill="#ffffff" />
+            <path d="M15.6 15.6l-3-3v-.2l3-3 .1.1 3.5 2c1 .6 1 1.5 0 2.1l-3.5 2-.1 0z" fill="#ffe07c" />
+            <path d="M15.7 15.5L12.6 12.4 3.6 21.4c.3.4.9.4 1.6 0l10.5-5.9z" fill="#b8ffd8" />
+            <path d="M15.7 8.5L5.2 2.6c-.7-.4-1.3-.4-1.6 0l9 9 3.1-3.1z" fill="#d4f7ff" />
+          </svg>
+          <span class="btn-play-text">
+            <span class="btn-play-small">Download Free on</span>
+            <span class="btn-play-main">Google Play</span>
+          </span>
+        </a>
+
+        <div class="sub-actions">
+          <button type="button" class="btn-ghost" id="copyStoreBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            Copy Store Link
+          </button>
+          <a
+            class="btn-ghost"
+            href="https://sites.google.com/view/crypto-blocks-privacy-policy/home"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            Privacy Policy
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Game: Merge Crush 2048 -->
+    <section class="card card-upcoming" aria-label="Merge Crush 2048: Multiverse">
+      <div class="coming-badge">&#10024; Coming Soon &bull; Closed Beta</div>
+      <div class="game-head">
+        <img class="game-icon" src="./assets/merge-crush-icon.png" alt="Merge Crush 2048 App Icon" width="66" height="66" />
+        <div class="game-meta">
+          <h2 class="game-title">Merge Crush 2048: Multiverse</h2>
+          <div class="game-subtitle" style="color: #c5b3ff;">Binary 2048 &bull; Trinity 2187 &bull; Chaos Forge</div>
+        </div>
+      </div>
+      <p class="game-desc" style="margin-bottom: 14px;">
+        Our next hybrid number-merge puzzle across three playable universes. Currently in Android Closed Beta — launching soon on Google Play!
+      </p>
+      <a
+        class="btn-beta"
+        href="mailto:swapsplay@gmail.com?subject=Merge%20Crush%202048%20Beta%20Access&amp;body=Hi%20Swaps%20Play%2C%20please%20notify%20me%20when%20Merge%20Crush%202048%20launches!"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+          <polyline points="22,6 12,13 2,6"></polyline>
+        </svg>
+        Request Early Beta / Launch Alert
       </a>
-      <a class="btn btn-secondary" href="./app-ads.txt">
-        app-ads.txt
+    </section>
+
+    <!-- Social Links -->
+    <div class="section-label">Follow Swaps Play</div>
+    <section class="social-grid" aria-label="Social Media">
+      <a class="social-card yt" href="https://www.youtube.com/@swapsplaygames" target="_blank" rel="noopener noreferrer">
+        <span class="social-icon yt" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff">
+            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+          </svg>
+        </span>
+        <span class="social-text">
+          <span class="social-platform">YouTube</span>
+          <span class="social-handle">@swapsplaygames</span>
+        </span>
       </a>
-    </div>
-    <p class="disclaimer">
-      <strong>Entertainment Disclaimer:</strong> Crypto Blocks is a casual puzzle game created purely for entertainment.
-      All in-game coins ("HASH") and tokens are virtual items with no real-world monetary value.
-      This game does not perform real cryptocurrency mining, trading, wallets, or cash-out features.
-    </p>
+
+      <a class="social-card ig" href="https://www.instagram.com/swapsplaygames/" target="_blank" rel="noopener noreferrer">
+        <span class="social-icon ig" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </span>
+        <span class="social-text">
+          <span class="social-platform">Instagram</span>
+          <span class="social-handle">@swapsplaygames</span>
+        </span>
+      </a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <nav class="footer-links" aria-label="Legal and Contact">
+        <a href="https://sites.google.com/view/crypto-blocks-privacy-policy/home" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+        <a href="./app-ads.txt">app-ads.txt</a>
+        <a href="mailto:swapsplay@gmail.com">Contact Support</a>
+      </nav>
+      <p class="disclaimer">
+        <strong>Entertainment Disclaimer:</strong> Crypto Blocks is a casual puzzle game created purely for entertainment.
+        All in-game coins (&ldquo;HASH&rdquo;) and tokens are virtual items with no real-world monetary value.
+        This game does not perform real cryptocurrency mining, trading, wallets, or cash-out features.
+      </p>
+      <p class="copyright">&copy; 2026 Swaps Play. All rights reserved.</p>
+    </footer>
   </main>
+
+  <div class="toast" id="copyToast" role="status" aria-live="polite">Play Store link copied!</div>
+
+  <script>
+    (function () {
+      var storeUrl = "https://play.google.com/store/apps/details?id=com.cryptoblocks.game";
+      var btn = document.getElementById("copyStoreBtn");
+      var toast = document.getElementById("copyToast");
+      var timer;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 2200);
+      }
+
+      if (btn) {
+        btn.addEventListener("click", function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(storeUrl).then(function () {
+              showToast("Play Store link copied!");
+            }).catch(fallbackCopy);
+          } else {
+            fallbackCopy();
+          }
+        });
+      }
+
+      function fallbackCopy() {
+        var ta = document.createElement("textarea");
+        ta.value = storeUrl;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Play Store link copied!");
+        } catch (e) {
+          showToast("Copy failed — tap Download above!");
+        }
+        document.body.removeChild(ta);
+      }
+    })();
+  </script>
 </body>
 </html>
